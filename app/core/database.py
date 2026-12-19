@@ -6,6 +6,8 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 from sqlalchemy.orm import sessionmaker, declarative_base
 
+
+
 load_dotenv()
 
 db_url = URL.create(
@@ -33,6 +35,9 @@ SessionLocal = sessionmaker(
 Base = declarative_base()
 
 
+
+
+
 def test_database_connection():
 
     try:
@@ -47,6 +52,9 @@ def test_database_connection():
 
         print("Database connection failed!")
         print(error)
+
+
+
 
 
 if __name__ == "__main__":

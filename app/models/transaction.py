@@ -33,6 +33,16 @@ class Transaction(Base):
     channel = Column(String(30),nullable=True)
     transaction_id = Column(String(100) , nullable=False)
     status = Column(String(30) , nullable=False)
+    category = Column(
+            String(50) , 
+            default = "Uncategorized" , 
+            nullable = False
+        )
+    
+    
+    transaction_datetime = Column(DateTime , nullable=False)
+    
+
 
     email_record = relationship(
         "EmailRecord" , 
