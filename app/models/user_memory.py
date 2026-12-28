@@ -3,7 +3,7 @@ from sqlalchemy import Column, Integer, String, Text, DateTime
 from sqlalchemy.sql import func
 
 from app.core.database import Base
-
+from pgvector.sqlalchemy import Vector
 
 class UserMemory(Base):
 
@@ -29,3 +29,5 @@ class UserMemory(Base):
         server_default=func.now(),
         onupdate=func.now()
     )
+
+    embedding = Column(Vector(768) , nullable = True)
