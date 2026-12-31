@@ -3,6 +3,8 @@ from sqlalchemy.exc import IntegrityError
 
 from app.core.database import SessionLocal
 from app.models import EmailRecord , Transaction
+from app.ingestion.categorizer import categorize_transaction
+
 
 def save_transaction(
         gmail_message_id , 
@@ -49,7 +51,15 @@ def save_transaction(
             print("duplicate skipped!!")
             return False
 
-        # 3. Create transaction
+        #creating category and transaction
+        category = categorize_transaction(
+            transaction_data["payee"]
+        )
+
+        print(f"Payee: {transaction_data['payee']}")
+        print(f"Assigned category: {category}")
+
+
         transaction = Transaction(
             email_record=email_record,
             payee=transaction_data["payee"],
@@ -58,11 +68,12 @@ def save_transaction(
             channel=transaction_data["channel"],
             transaction_id=transaction_data["transaction_id"],
             status=transaction_data["status"],
-            category = transaction_data.get("category" , "Uncategorized"),
+            category=category,
             transaction_datetime=transaction_data["transaction_datetime"]
         )
 
         db.add(transaction)
+        
 
 
         email_record.processing_status = "processed" # updating the status

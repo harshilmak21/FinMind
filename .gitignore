@@ -8,6 +8,7 @@ __pycache__/
 # Gmail credentials and tokens
 credentials.json
 token.json
+token_backup.json
 client_secret*.json
 
 # Environment variables

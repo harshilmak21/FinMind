@@ -42,7 +42,7 @@ class Transaction(Base):
     
     transaction_datetime = Column(DateTime , nullable=False)
     
-
+    merchant_name = Column(String(225),nullable = True)
 
     email_record = relationship(
         "EmailRecord" , 
